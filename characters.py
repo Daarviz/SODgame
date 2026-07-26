@@ -80,4 +80,12 @@ CHARACTERS = [
         "role_th": "พี่ๆ",
         "description_th": 'เมื่อมีใครพูดว่า "พี่" ให้ตะโกนว่า "พี่หะ พี่หะ"',
     },
+    {
+        "id": "waa",
+        "name": "",
+        "role": "Waa??",
+        "description": 'Whenever someone says "คือว่า" (a Thai filler like "well..."), hold your breath and run around the room shouting "Waa!!!" until you run out of breath.',
+        "role_th": "ว้าาา??",
+        "description_th": 'เมื่อมีใครพูดคำว่า "คือว่า" ให้กลั้นหายใจแล้ววิ่งรอบห้องพร้อมตะโกนว่า "ว้าาา!!!" จนกว่าจะหายใจไม่ไหว',
+    },
 ]
