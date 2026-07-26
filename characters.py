@@ -104,4 +104,12 @@ CHARACTERS = [
         "role_th": "ทหาร",
         "description_th": 'เมื่อมีใครพูดว่า "and" หรือ "และ" ให้ทำท่าเหมือนเสียงปืน ยกมือทำเป็นปืนแล้ว "ยิง" ใส่ใครสักคน',
     },
+    {
+        "id": "shy_people",
+        "name": "",
+        "role": "Shy People",
+        "description": "You can only whisper for the whole game — though you're allowed to whisper loudly.",
+        "role_th": "คนขี้อาย",
+        "description_th": "คุณพูดได้แค่กระซิบตลอดเกม — แต่กระซิบดังๆ ได้",
+    },
 ]
