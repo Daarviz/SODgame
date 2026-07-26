@@ -158,12 +158,13 @@ if page == "🎲 Draw":
     else:
         d = st.session_state.last_draw
         char = d["character"]
+        name_html = f"<div class='name'>{char['name']}</div>" if char.get("name") else ""
         st.markdown(
             f"""
             <div class="draw-card">
                 <div class="desc">Draw #{d['order']}</div>
                 <div class="role">{char['role']}</div>
-                <div class="name">{char['name']}</div>
+                {name_html}
                 <div class="desc">{char['description']}</div>
                 <div class="code-pill">{d['code']}</div>
             </div>
@@ -209,11 +210,12 @@ elif page == "📜 History":
             st.error("Couldn't reach the backend.")
         else:
             if char:
+                name_html = f"<div class='name'>{char['name']}</div>" if char.get("name") else ""
                 st.markdown(
                     f"""
                     <div class="draw-card">
                         <div class="role">{char['role']}</div>
-                        <div class="name">{char['name']}</div>
+                        {name_html}
                         <div class="desc">{char['description']}</div>
                     </div>
                     """,
