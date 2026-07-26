@@ -88,4 +88,20 @@ CHARACTERS = [
         "role_th": "ว้าาา??",
         "description_th": 'เมื่อมีใครพูดคำว่า "คือว่า" ให้กลั้นหายใจแล้ววิ่งรอบห้องพร้อมตะโกนว่า "ว้าาา!!!" จนกว่าจะหายใจไม่ไหว',
     },
+    {
+        "id": "timer",
+        "name": "",
+        "role": "Timer",
+        "description": 'Whenever the room clock shows a time (minutes) divisible by 5, shout "5 minutes!!!"',
+        "role_th": "นาฬิกาจับเวลา",
+        "description_th": 'เมื่อนาฬิกาในห้องแสดงเวลา (นาที) ที่หารด้วย 5 ลงตัว ให้ตะโกนว่า "5 นาที!!!"',
+    },
+    {
+        "id": "soldier",
+        "name": "",
+        "role": "Soldier",
+        "description": 'Whenever someone says "and" or "และ," act like it\'s a gunshot — point your hand like a gun and "shoot" someone.',
+        "role_th": "ทหาร",
+        "description_th": 'เมื่อมีใครพูดว่า "and" หรือ "และ" ให้ทำท่าเหมือนเสียงปืน ยกมือทำเป็นปืนแล้ว "ยิง" ใส่ใครสักคน',
+    },
 ]
