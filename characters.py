@@ -2,16 +2,23 @@
 Character pool for the role-draw game.
 
 Each entry needs:
-  - id:          short unique slug, no spaces (used internally, never shown)
-  - name:        character's display name (leave "" if your roles don't
-                  have a separate name — the role title is shown either way)
-  - role:        their role (shown big, to the player)
-  - description: what to do when the role triggers
+  - id:             short unique slug, no spaces (used internally, never shown)
+  - name:           character's display name, English (leave "" if your
+                    roles don't have a separate name)
+  - role:           their role, English (shown big, to the player)
+  - description:    what to do when the role triggers, English
+  - name_th:        Thai display name (optional, falls back to name/"" )
+  - role_th:        Thai role title (optional, falls back to role)
+  - description_th: Thai description (optional, falls back to description)
 
 Keep "id" unique across every entry. You can have as many characters as
 you want. If you have fewer unique characters than players, the game
 simply reshuffles a fresh round once everyone has had a different role
 first (see backend.py) instead of repeating early.
+
+The app's language toggle (English/Thai) reads the "_th" fields when set
+to Thai. If you skip them for a new character, it just shows the English
+text instead of breaking.
 
 This is the test batch M sent on 2026-07-26 — more to come.
 """
@@ -22,23 +29,31 @@ CHARACTERS = [
         "name": "",
         "role": "Kindergarten Child",
         "description": 'Whenever anyone mentions a number, stand up and shout "6 7!"',
+        "role_th": "เด็กอนุบาล",
+        "description_th": 'เมื่อมีใครพูดถึงตัวเลข ให้ลุกขึ้นยืนแล้วตะโกนว่า "6 7!"',
     },
     {
         "id": "misdirection",
         "name": "",
         "role": "Misdirection",
         "description": 'Whenever someone mentions a direction, run about 10 steps in any direction, then shout "Right here?"',
+        "role_th": "หลงทิศ",
+        "description_th": 'เมื่อมีใครพูดถึงทิศทาง ให้วิ่งไปทางไหนก็ได้ประมาณ 10 ก้าว แล้วตะโกนว่า "ตรงนี้หรือเปล่า?"',
     },
     {
         "id": "polite",
         "name": "",
         "role": "Polite",
         "description": 'In Thai, whenever someone says "krub" or "kaa," repeat it 3 times.',
+        "role_th": "สุภาพชน",
+        "description_th": 'เมื่อมีใครพูดคำว่า "ครับ" หรือ "ค่ะ" ให้พูดคำนั้นซ้ำ 3 ครั้ง',
     },
     {
         "id": "h_guy",
         "name": "",
         "role": "H Guy",
         "description": 'Whenever someone says a word containing the letter "H," go on stage, do one jumping jack, and shout "Hey!"',
+        "role_th": "นาย H",
+        "description_th": 'เมื่อมีใครพูดคำที่มีตัวอักษร "H" ให้ขึ้นไปบนเวที กระโดดตบ (Jumping Jack) 1 ครั้ง พร้อมตะโกนว่า "Hey!"',
     },
 ]

@@ -16,14 +16,18 @@ Game logic:
     This makes duplicate roles much less likely than plain random.choice,
     while still allowing them once the pool is exhausted.
   - History is stored by draw order only. The role for a given draw is
-    hidden unless the caller supplies the 4-character code that was shown
+    hidden unless the caller supplies the recovery word that was shown
     to the player at draw time — so people sharing one device can't see
-    each other's role by scrolling the history list.
+    each other's role by scrolling the history list. Recovery words come
+    from a short, plain-English wordlist instead of a random string of
+    letters/digits, so they're easy to remember and say out loud. Words
+    aren't required to be unique across draws — the (draw number, word)
+    pair together is what's checked, and draw number alone already
+    narrows it to one entry.
 """
 
 import os
 import random
-import string
 import threading
 
 from fastapi import FastAPI, HTTPException, Header
@@ -32,6 +36,18 @@ from pydantic import BaseModel
 from characters import CHARACTERS
 
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "changeme")
+
+# Simple, distinct, easy-to-say words used as recovery codes. No look-alike
+# letters/digits to mix up (unlike something like "O0IL1"), and a real word
+# is much easier to remember than a random string.
+CODE_WORDS = [
+    "TIGER", "MANGO", "OCEAN", "COMET", "MAPLE", "RIVER", "PANDA", "CORAL",
+    "AMBER", "BREEZE", "PEBBLE", "LOTUS", "GRANITE", "COBALT", "MEADOW",
+    "SPARROW", "LANTERN", "HARBOR", "PEPPER", "SADDLE", "THISTLE", "WILLOW",
+    "GINGER", "VELVET", "CANYON", "FALCON", "JASPER", "MYRTLE", "SABLE",
+    "TUNDRA", "ZEPHYR", "QUARTZ", "BASIL", "CEDAR", "DAHLIA", "EMBER",
+    "FLINT", "GLACIER", "HAZEL", "IVORY", "JUNIPER",
+]
 
 
 class GameState:
@@ -65,7 +81,7 @@ class GameState:
                 self._refill_bag(avoid_id=last_id)
             char_id = self.bag.pop()
             order = len(self.history) + 1
-            code = "".join(random.choices(string.ascii_uppercase + string.digits, k=4))
+            code = random.choice(CODE_WORDS)
             self.history.append({"order": order, "character_id": char_id, "code": code})
             return order, self.characters[char_id], code
 
