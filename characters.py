@@ -72,4 +72,12 @@ CHARACTERS = [
         "role_th": "โน โน พีเพิล",
         "description_th": 'เมื่อมีใครพูดว่า "ไม่" ให้พูดว่า "ไม่ ไม่ ไม่" พร้อมทำท่าส่ายนิ้วชี้ทั้งสองข้างปฏิเสธ',
     },
+    {
+        "id": "phi_phi",
+        "name": "",
+        "role": "Phi Phi",
+        "description": 'Whenever someone says "พี่" (phîi), shout "พี่หะ พี่หะ!"',
+        "role_th": "พี่ๆ",
+        "description_th": 'เมื่อมีใครพูดว่า "พี่" ให้ตะโกนว่า "พี่หะ พี่หะ"',
+    },
 ]
