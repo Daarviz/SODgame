@@ -26,6 +26,7 @@ Game logic:
     narrows it to one entry.
 """
 
+import importlib
 import os
 import random
 import threading
@@ -33,7 +34,7 @@ import threading
 from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
 
-from characters import CHARACTERS
+import characters as characters_module
 
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "changeme")
 
@@ -107,7 +108,7 @@ class GameState:
             }
 
 
-state = GameState(CHARACTERS)
+state = GameState(characters_module.CHARACTERS)
 
 app = FastAPI(title="Character Draw Backend")
 
@@ -148,10 +149,20 @@ def get_stats():
 
 @app.post("/reset")
 def reset_game(x_admin_key: str = Header(default="")):
+    """Start a fresh round AND re-read characters.py from disk.
+
+    This matters because the running process only loads CHARACTERS once,
+    at startup — editing characters.py while the app/server is already
+    running does nothing on its own. Resetting reloads the module so any
+    characters added, edited, or removed since the app started are
+    picked up without needing a full restart.
+    """
     if x_admin_key != ADMIN_KEY:
         raise HTTPException(status_code=401, detail="Invalid admin key.")
-    state.reset()
-    return {"status": "reset"}
+    global state
+    importlib.reload(characters_module)
+    state = GameState(characters_module.CHARACTERS)
+    return {"status": "reset", "total_characters": len(characters_module.CHARACTERS)}
 
 
 if __name__ == "__main__":

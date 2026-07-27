@@ -155,7 +155,9 @@ def api_stats():
 
 def api_reset(admin_key):
     r = requests.post(f"{BASE_URL}/reset", headers={"X-Admin-Key": admin_key}, timeout=5)
-    return r.status_code == 200
+    if r.status_code != 200:
+        return None
+    return r.json()
 
 
 def localized(char, lang):
@@ -342,8 +344,9 @@ else:
 
     admin_key = st.text_input(t["admin_key_label"], type="password")
     if st.button(t["reset_button"], type="primary"):
-        if api_reset(admin_key):
-            st.success(t["reset_success"])
+        result = api_reset(admin_key)
+        if result:
+            st.success(f"{t['reset_success']} ({result['total_characters']} characters loaded)")
             st.session_state.last_draw = None
         else:
             st.error(t["reset_error"])
